@@ -270,16 +270,28 @@
       var hover = false, last = 0;
       rail.addEventListener("pointerenter", function () { hover = true; });
       rail.addEventListener("pointerleave", function () { hover = false; });
-      (function drift(t) {
-        requestAnimationFrame(drift);
+      /* Visibility comes from an observer, not a getBoundingClientRect on
+         every frame: that read forces a layout each frame and is what makes
+         scrolling feel sticky. The loop is not scheduled at all while the
+         gallery is off screen. */
+      var onScreen = false, raf = null;
+      function drift(t) {
+        if (!onScreen) { raf = null; last = 0; return; }
+        raf = requestAnimationFrame(drift);
         if (!last) { last = t; return; }
         var dt = Math.min(t - last, 60); last = t;
         if (hover || down || !setWidth) return;
-        var r = rail.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > innerHeight) return;
         rail.scrollLeft += dt * 0.022;
         wrap();
-      })(0);
+      }
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) {
+          onScreen = es[0].isIntersecting;
+          if (onScreen && raf === null) raf = requestAnimationFrame(drift);
+        }, { threshold: 0 }).observe(rail);
+      } else {
+        onScreen = true; raf = requestAnimationFrame(drift);
+      }
     }
   }
 

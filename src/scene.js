@@ -13,7 +13,7 @@ window.TDB = window.TDB || {};
   }
 
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var mobile = innerWidth < 760;
+  var mobile = document.documentElement.clientWidth < 760;
 
   /* ---------------------------------------------------------------
      THE LABEL — drawn to a canvas, wrapped round the cup.
@@ -123,7 +123,7 @@ window.TDB = window.TDB || {};
     canvas: canvas, alpha: true, antialias: !mobile,
     powerPreference: "high-performance"
   });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 
   /* ---- the moon, far behind everything ---- */
   var moonMat = new THREE.ShaderMaterial({
@@ -311,7 +311,9 @@ window.TDB = window.TDB || {};
   var spread = 1, phoneScale = 1, narrow = false;
 
   function resize() {
-    var w = innerWidth, h = innerHeight;
+    /* the layout viewport, not innerWidth: when they disagree the canvas
+       ends up wider than the page and the cup drifts off centre */
+    var w = document.documentElement.clientWidth, h = innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     /* keep the cup a sensible size on narrow screens */
@@ -319,13 +321,16 @@ window.TDB = window.TDB || {};
     camera.position.z = portrait ? 11.8 : 9;
     phoneScale = portrait ? 0.78 : 1;
     narrow = w < 760;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     camera.updateProjectionMatrix();
     mobile = w < 760;
   }
   resize();
   addEventListener("resize", resize);
 
-  function layoutSpread() { spread = innerWidth < 980 ? 0.25 : 1; }
+  function layoutSpread() {
+    spread = document.documentElement.clientWidth < 980 ? 0.25 : 1;
+  }
   layoutSpread();
   addEventListener("resize", layoutSpread);
 
@@ -338,7 +343,7 @@ window.TDB = window.TDB || {};
     return t * t * (3 - 2 * t);
   }
   function phoneDim(p) {
-    if (innerWidth >= 760) return 1;
+    if (!narrow) return 1;
     var hero = 1 - smooth(0.03, 0.14, p);
     var end = smooth(0.93, 0.995, p);   /* the archive sits at ~0.91, so the
                                            finale window has to start after it */

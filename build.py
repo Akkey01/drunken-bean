@@ -42,6 +42,10 @@ def assemble():
         '<meta name="viewport" content="width=device-width,initial-scale=1,'
         'viewport-fit=cover">\n'
         '<meta name="theme-color" content="#080808">\n'
+        # Browsers request /favicon.ico unprompted; without these the server
+        # answers 404 on every page load.
+        '<link rel="icon" href="favicon.ico" sizes="any">\n'
+        '<link rel="apple-touch-icon" href="apple-touch-icon.png">\n'
         '<meta name="description" content="' + DESC + '">\n'
         '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'

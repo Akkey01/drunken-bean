@@ -307,19 +307,23 @@ window.TDB = window.TDB || {};
     my = e.clientY / innerHeight - 0.5;
   });
 
+  /* declared ahead of resize(), which assigns them on first call */
+  var spread = 1, phoneScale = 1;
+
   function resize() {
     var w = innerWidth, h = innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     /* keep the cup a sensible size on narrow screens */
-    camera.position.z = w / h < 0.85 ? 12.5 : 9;
+    var portrait = w / h < 0.85;
+    camera.position.z = portrait ? 10.6 : 9;
+    phoneScale = portrait ? 1.18 : 1;
     camera.updateProjectionMatrix();
     mobile = w < 760;
   }
   resize();
   addEventListener("resize", resize);
 
-  var spread = 1;
   function layoutSpread() { spread = innerWidth < 980 ? 0.25 : 1; }
   layoutSpread();
   addEventListener("resize", layoutSpread);
@@ -348,7 +352,7 @@ window.TDB = window.TDB || {};
 
     cup.position.set(k.x * spread + cmx * 0.5, k.y - cmy * 0.25, k.z);
     cup.rotation.set(k.rx + cmy * 0.12, spin + cmx * 0.7, k.rz);
-    cup.scale.setScalar(k.s);
+    cup.scale.setScalar(k.s * phoneScale);
 
     bodyMat.opacity = k.o; bodyMat.transparent = k.o < 1;
     [rim, skirt, dome, deck, sip, base].forEach(function (p) {

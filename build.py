@@ -35,6 +35,13 @@ def read(name):
 def assemble():
     return (
         "<title>" + TITLE + "</title>\n"
+        # Without this, phones lay the page out at a virtual 980px wide and
+        # scale the result down, so every element looks shrunken. The hosted
+        # preview injects one of these itself, which is why the standalone
+        # file looked broken on a phone while the preview did not.
+        '<meta name="viewport" content="width=device-width,initial-scale=1,'
+        'viewport-fit=cover">\n'
+        '<meta name="theme-color" content="#080808">\n'
         '<meta name="description" content="' + DESC + '">\n'
         '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'

@@ -64,7 +64,11 @@
 .rule i{display:block;width:clamp(1.2rem,5vw,4rem);height:1px;
   background:linear-gradient(90deg,transparent,var(--rule),transparent)}
 
-.plate-sec{padding:clamp(5rem,13vh,9rem) 0}
+/* padding-block, not the shorthand: `padding: X 0` would reset the
+   horizontal padding .wrap sets, and these sections carry both
+   classes. On wide screens max-width centring hides it; on a phone
+   it puts the text flat against the edge of the screen. */
+.plate-sec{padding-block:clamp(5rem,13vh,9rem)}
 .plate-sec h2.display{font-size:clamp(2.2rem,1.1rem + 4.6vw,6rem)}
 
 /* a soft scrim so text over the cup stays legible */
@@ -337,6 +341,11 @@
   padding:clamp(5rem,14vh,9rem) var(--pad)}
 .final-core{position:relative;z-index:3;display:grid;justify-items:center;gap:1.4rem;
   max-width:52rem}
+/* the cup carries its own wordmark, which lands straight behind this
+   headline and turns it illegible. Darken what sits behind the type. */
+.final-core::before{content:"";position:absolute;inset:-16% -20%;z-index:-1;
+  background:radial-gradient(56% 54% at 50% 58%,rgba(8,8,8,.9),
+    rgba(8,8,8,.55) 56%,transparent 82%)}
 .final .seal{width:clamp(76px,17vw,92px)}
 .final h2{font-size:clamp(2.3rem,1rem + 6.4vw,7.2rem);line-height:.92}
 .final .ccc{font-size:.58rem;letter-spacing:.56em;text-transform:uppercase;

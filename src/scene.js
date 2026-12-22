@@ -308,7 +308,7 @@ window.TDB = window.TDB || {};
   });
 
   /* declared ahead of resize(), which assigns them on first call */
-  var spread = 1, phoneScale = 1;
+  var spread = 1, phoneScale = 1, narrow = false;
 
   function resize() {
     var w = innerWidth, h = innerHeight;
@@ -316,8 +316,9 @@ window.TDB = window.TDB || {};
     camera.aspect = w / h;
     /* keep the cup a sensible size on narrow screens */
     var portrait = w / h < 0.85;
-    camera.position.z = portrait ? 10.6 : 9;
-    phoneScale = portrait ? 1.18 : 1;
+    camera.position.z = portrait ? 11.8 : 9;
+    phoneScale = portrait ? 0.78 : 1;
+    narrow = w < 760;
     camera.updateProjectionMatrix();
     mobile = w < 760;
   }
@@ -327,6 +328,22 @@ window.TDB = window.TDB || {};
   function layoutSpread() { spread = innerWidth < 980 ? 0.25 : 1; }
   layoutSpread();
   addEventListener("resize", layoutSpread);
+
+  /* On a phone the cup cannot swing clear of the text the way it does on a
+     wide screen, so it would sit dead centre behind every section. Let it
+     hold the hero and the finale, where it has the screen to itself, and
+     drop back to atmosphere everywhere in between. */
+  function smooth(e0, e1, x) {
+    var t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
+    return t * t * (3 - 2 * t);
+  }
+  function phoneDim(p) {
+    if (innerWidth >= 760) return 1;
+    var hero = 1 - smooth(0.03, 0.14, p);
+    var end = smooth(0.93, 0.995, p);   /* the archive sits at ~0.91, so the
+                                           finale window has to start after it */
+    return Math.max(0.18, hero, end);
+  }
 
   var clock = new THREE.Clock();
   var visible = true;
@@ -354,18 +371,23 @@ window.TDB = window.TDB || {};
     cup.rotation.set(k.rx + cmy * 0.12, spin + cmx * 0.7, k.rz);
     cup.scale.setScalar(k.s * phoneScale);
 
-    bodyMat.opacity = k.o; bodyMat.transparent = k.o < 1;
+    var dim = phoneDim(prog);
+    var op = k.o * dim;
+    bodyMat.opacity = op; bodyMat.transparent = op < 1;
     [rim, skirt, dome, deck, sip, base].forEach(function (p) {
-      p.material.opacity = k.o; p.material.transparent = k.o < 1;
+      p.material.opacity = op; p.material.transparent = op < 1;
     });
     steamMat.uniforms.uTime.value = t;
-    steamMat.uniforms.uFade.value = k.st * k.o;
+    steamMat.uniforms.uFade.value = k.st * op;
 
     moon.position.set(cmx * -0.9, m.y, m.z);
-    moon.scale.setScalar(m.s);
-    moon.visible = m.o > 0.01;
+    /* the moon is a backdrop on a wide screen and a red wash on a
+       narrow one, so it is pulled in and quietened on phones */
+    moon.scale.setScalar(m.s * (narrow ? 0.58 : 1));
+    moon.visible = m.o * dim > 0.004;
     moonMat.uniforms.uTime.value = t;
-    moonMat.uniforms.uAlpha.value = m.o;
+    moonMat.uniforms.uAlpha.value =
+      m.o * (0.35 + 0.65 * dim) * (narrow ? 0.55 : 1);
 
     renderer.render(scene, camera);
   }

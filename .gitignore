@@ -11,3 +11,7 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# local tooling, not part of the site
+tools/
+shots/

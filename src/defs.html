@@ -1,0 +1,113 @@
+<!-- Sugar-skull mark, drawn to match the logo on the cup.
+     Swap for the real PNG when you have it: see README. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="socketGlow">
+      <stop offset="0%" stop-color="#FF2D4A" stop-opacity=".85"/>
+      <stop offset="60%" stop-color="#C8102E" stop-opacity=".25"/>
+      <stop offset="100%" stop-color="#C8102E" stop-opacity="0"/>
+    </radialGradient>
+
+    <g id="eyeunit">
+      <circle r="40" fill="url(#socketGlow)"/>
+      <ellipse cx="0" cy="-33" rx="6" ry="11.5" fill="#C8102E" transform="rotate(0)"/>
+      <ellipse cx="0" cy="-33" rx="6" ry="11.5" fill="#E8762C" transform="rotate(30)"/>
+      <ellipse cx="0" cy="-33" rx="6" ry="11.5" fill="#C8102E" transform="rotate(60)"/>
+      <ellipse cx="0" cy="-33" rx="6" ry="11.5" fill="#2BA6B8" transform="rotate(90)"/>
+      <ellipse cx="0" cy="-33" rx="6" ry="11.5" fill="#C8102E" transform="rotate(120)"/>
+      <ellipse cx="0" cy="-33" rx="6" ry="11.5" fill="#E8762C" transform="rotate(150)"/>
+      <ellipse cx="0" cy="-33" rx="6" ry="11.5" fill="#C8102E" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-33" rx="6" ry="11.5" fill="#2BA6B8" transform="rotate(210)"/>
+      <ellipse cx="0" cy="-33" rx="6" ry="11.5" fill="#C8102E" transform="rotate(240)"/>
+      <ellipse cx="0" cy="-33" rx="6" ry="11.5" fill="#E8762C" transform="rotate(270)"/>
+      <ellipse cx="0" cy="-33" rx="6" ry="11.5" fill="#C8102E" transform="rotate(300)"/>
+      <ellipse cx="0" cy="-33" rx="6" ry="11.5" fill="#2BA6B8" transform="rotate(330)"/>
+      <circle r="24" fill="#0B0809"/>
+      <circle r="24" fill="none" stroke="#C8102E" stroke-width="1.6" opacity=".8"/>
+      <circle cy="-19" r="2.4" fill="#C8102E" transform="rotate(0)"/>
+      <circle cy="-19" r="2.4" fill="#C8102E" transform="rotate(72)"/>
+      <circle cy="-19" r="2.4" fill="#C8102E" transform="rotate(144)"/>
+      <circle cy="-19" r="2.4" fill="#C8102E" transform="rotate(216)"/>
+      <circle cy="-19" r="2.4" fill="#C8102E" transform="rotate(288)"/>
+    </g>
+
+    <symbol id="skull" viewBox="0 0 200 240">
+      <path fill="#EDE6DC" d="M100 10c49 0 83 37 83 87 0 31-13 54-31 67-1 22-7 37-20 46-7 5-18 8-32 8s-25-3-32-8c-13-9-19-24-20-46C30 151 17 128 17 97 17 47 51 10 100 10z"/>
+      <path fill="none" stroke="#C8102E" stroke-width="1.4" opacity=".55" d="M100 16c45 0 77 34 77 81 0 29-12 50-29 62"/>
+      <!-- forehead flower -->
+      <g transform="translate(100,46)">
+        <ellipse cy="-11" rx="4.6" ry="8.5" fill="#C8102E"/>
+        <ellipse cy="-11" rx="4.6" ry="8.5" fill="#E8762C" transform="rotate(60)"/>
+        <ellipse cy="-11" rx="4.6" ry="8.5" fill="#C8102E" transform="rotate(120)"/>
+        <ellipse cy="-11" rx="4.6" ry="8.5" fill="#2BA6B8" transform="rotate(180)"/>
+        <ellipse cy="-11" rx="4.6" ry="8.5" fill="#C8102E" transform="rotate(240)"/>
+        <ellipse cy="-11" rx="4.6" ry="8.5" fill="#E8762C" transform="rotate(300)"/>
+        <circle r="4.4" fill="#0B0809"/>
+      </g>
+      <use href="#eyeunit" transform="translate(64,106)"/>
+      <use href="#eyeunit" transform="translate(136,106)"/>
+      <!-- nose, inverted heart -->
+      <path fill="#0B0809" d="M100 172c-12-10-19-18-19-25 0-6 5-10 10-10 4 0 7 2 9 6 2-4 5-6 9-6 5 0 10 4 10 10 0 7-7 15-19 25z"/>
+      <!-- cheek swirls -->
+      <path fill="none" stroke="#2BA6B8" stroke-width="2.6" stroke-linecap="round" d="M34 126c8 6 10 16 6 26M166 126c-8 6-10 16-6 26"/>
+      <path fill="none" stroke="#E8762C" stroke-width="2.2" stroke-linecap="round" d="M30 112c6 2 9 6 10 11M170 112c-6 2-9 6-10 11"/>
+      <!-- stitched mouth -->
+      <path stroke="#0B0809" stroke-width="3.4" stroke-linecap="round" d="M56 192h88"/>
+      <path stroke="#0B0809" stroke-width="2.6" stroke-linecap="round" d="M68 181v22M80 178v28M92 177v30M104 177v30M116 178v28M128 181v22"/>
+      <path fill="none" stroke="#C8102E" stroke-width="1.6" opacity=".7" d="M50 192c0-6 4-10 6-10M150 192c0-6-4-10-6-10"/>
+    </symbol>
+
+    <!-- Stand-in for the retail bag until there are photographs of one.
+         Drawn rather than left empty so the shop reads as finished. -->
+    <symbol id="bag" viewBox="0 0 200 280">
+      <defs>
+        <linearGradient id="bagFace" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#191616"/>
+          <stop offset="34%" stop-color="#262120"/>
+          <stop offset="72%" stop-color="#151212"/>
+          <stop offset="100%" stop-color="#0D0B0B"/>
+        </linearGradient>
+      </defs>
+      <!-- top seal -->
+      <path fill="#121010" stroke="#2A2422" stroke-width="1.5"
+            d="M34 18h132v26H34z"/>
+      <g stroke="#2A2422" stroke-width="1" opacity=".8">
+        <path d="M40 22v18M50 22v18M60 22v18M70 22v18M80 22v18M90 22v18M100 22v18
+                 M110 22v18M120 22v18M130 22v18M140 22v18M150 22v18M160 22v18"/>
+      </g>
+      <!-- body -->
+      <path fill="url(#bagFace)" stroke="#2A2422" stroke-width="1.5"
+            d="M30 44h140l-8 208a8 8 0 0 1-8 8H46a8 8 0 0 1-8-8z"/>
+      <!-- side gusset -->
+      <path fill="#0B0909" opacity=".75" d="M30 44h22l-6 216H38a8 8 0 0 1-8-8z"/>
+      <!-- degassing valve -->
+      <circle cx="140" cy="76" r="7" fill="#0A0808" stroke="#332C29" stroke-width="1.2"/>
+      <!-- label -->
+      <rect x="52" y="104" width="96" height="120" rx="2"
+            fill="#E8DDCC" stroke="#B9A58A" stroke-width="1"/>
+      <g transform="translate(100,146) scale(.3)">
+        <use href="#skull" x="-100" y="-120" width="200" height="240"/>
+      </g>
+      <g fill="#14100F">
+        <rect x="68" y="184" width="64" height="3"/>
+        <rect x="76" y="194" width="48" height="2" opacity=".55"/>
+        <rect x="84" y="202" width="32" height="2" opacity=".35"/>
+      </g>
+    </symbol>
+
+    <symbol id="arch" viewBox="0 0 620 240">
+      <path fill="none" stroke="#C9A227" stroke-width="2" opacity=".8"
+            d="M10 236V120C10 56 144 10 310 10s300 46 300 110v116"/>
+      <path fill="none" stroke="#C9A227" stroke-width="1" opacity=".5"
+            d="M34 236V126C34 70 158 30 310 30s276 40 276 96v110"/>
+      <g fill="#C9A227" opacity=".85">
+        <circle cx="310" cy="24" r="6"/>
+        <circle cx="200" cy="40" r="3.4"/><circle cx="420" cy="40" r="3.4"/>
+        <circle cx="110" cy="74" r="3"/><circle cx="510" cy="74" r="3"/>
+        <circle cx="46" cy="124" r="2.6"/><circle cx="574" cy="124" r="2.6"/>
+      </g>
+      <path fill="none" stroke="#C9A227" stroke-width="1.6" opacity=".7"
+            d="M310 10V-6M296 2l14-12 14 12"/>
+    </symbol>
+  </defs>
+</svg>

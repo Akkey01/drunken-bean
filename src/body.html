@@ -1,0 +1,526 @@
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="vig" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" aria-hidden="true"></div>
+<div class="cur-d" aria-hidden="true"></div>
+
+<!-- ============================ THE GATE ============================ -->
+<div class="gate" id="gate">
+  <div class="gate-half gate-l"></div>
+  <div class="gate-half gate-r"></div>
+  <div class="gate-seam" aria-hidden="true"></div>
+  <svg class="gate-arch" viewBox="0 0 620 240" aria-hidden="true"><use href="#arch"/></svg>
+  <div class="gate-flash" aria-hidden="true"></div>
+  <div class="gate-core">
+    <span class="seal"><img src="assets/logo-skull.png" alt=""
+      onerror="this.closest('.seal').classList.add('fallback')">
+      <svg viewBox="0 0 200 240" aria-hidden="true"><use href="#skull"/></svg></span>
+    <div class="wordmark">The Drunken Bean</div>
+    <div class="tag">Coffee &middot; Cult &middot; Culture</div>
+    <div class="gate-coords"><span>25.4358&deg; N</span><span>81.8463&deg; E</span></div>
+    <button class="enter mag" id="enter" type="button">Enter the cult</button>
+  </div>
+</div>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav" id="nav">
+  <ul>
+    <li><a href="#bags">Beans</a></li>
+    <li><a href="#bottles">Bottles</a></li>
+  </ul>
+  <a class="seal-link" href="#top" aria-label="The Drunken Bean, back to top">
+    <span class="seal"><img src="assets/logo-skull.png" alt=""
+      onerror="this.closest('.seal').classList.add('fallback')">
+      <svg viewBox="0 0 200 240" aria-hidden="true"><use href="#skull"/></svg></span>
+  </a>
+  <ul class="r">
+    <li><a href="#cult">The Cult</a></li>
+    <li><a href="#find">Find Us</a></li>
+  </ul>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+</header>
+
+<nav class="sheet" id="sheet" aria-hidden="true">
+  <div>
+    <ul>
+      <li><a href="#bags">Beans</a></li>
+      <li><a href="#bottles">Bottles</a></li>
+      <li><a href="#cult">The Cult</a></li>
+      <li><a href="#find">Find Us</a></li>
+    </ul>
+    <p class="foot">Coffee &middot; Cult &middot; Culture</p>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- ============================ 01 ENTRANCE ============================ -->
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="hero-core">
+    <span class="seal"><img src="assets/logo-skull.png" alt=""
+      onerror="this.closest('.seal').classList.add('fallback')">
+      <svg viewBox="0 0 200 240" aria-hidden="true"><use href="#skull"/></svg></span>
+    <div class="wordmark">The Drunken Bean</div>
+    <div class="tag">Coffee &middot; Cult &middot; Culture &middot; Est. 2025</div>
+    <h1 class="ab" data-t="Not for everyone.">
+      <span class="ln"><span>Not for everyone<b class="dot">.</b></span></span>
+    </h1>
+    <p class="sub rv d2">Some call it coffee. We call it a culture.</p>
+    <div class="btn-row rv d3">
+      <a class="btn btn--blood mag" href="#bags">Shop the beans</a>
+      <a class="btn mag" href="#bottles">The bottles</a>
+    </div>
+  </div>
+  <div class="hero-foot">
+    <span>25.4358&deg; N</span>
+    <span class="cue"><i></i></span>
+    <span>Prayagraj, India</span>
+  </div>
+</section>
+
+<div class="rule"><span>Coffee</span><i></i><span>Cult</span><i></i><span>Culture</span></div>
+
+<!-- ============================ 02 MANIFESTO ============================ -->
+<section class="plate-sec wrap" id="brand">
+  <div class="manifesto">
+    <div class="scrim">
+      <p class="plate">Plate I &mdash; Manifesto</p>
+      <h2 class="display">
+        <span class="ln"><span>We were never</span></span>
+        <span class="ln"><span>made to blend in<b class="dot">.</b></span></span>
+      </h2>
+      <div class="serif-body">
+        <p class="sp">We believe coffee deserves more than another ordinary cup.
+          It deserves character. It deserves attitude. It deserves a culture of its own.</p>
+        <p class="rv d1">Born in 2025, The Drunken Bean was created for people who
+          don&rsquo;t necessarily follow the crowd. <strong>We don&rsquo;t chase ordinary.
+          We brew our own identity.</strong></p>
+      </div>
+      <div class="ladder rv d2">
+        <span class="struck">Beans</span><span class="struck">Brews</span>
+        <span class="struck">Carts</span><span class="live">Cult</span>
+      </div>
+    </div>
+    <figure class="shot zoom rv d1 poster-tall" data-file="poster-red-moon.jpg">
+      <img src="assets/poster-red-moon.jpg" loading="lazy"
+        alt="The Drunken Bean poster: a sugar-skull figure hooded beside a branded cup, under a dark red moon."
+        onerror="this.closest('.shot').classList.add('missing')">
+    </figure>
+  </div>
+</section>
+
+<!-- ============================ 03 THE BEANS (bags) ============================ -->
+<!-- TODO: names, origins, roast levels, tasting notes and prices are all
+     placeholders. Send the roast list and these fill straight in. -->
+<section class="plate-sec wrap" id="bags">
+  <div class="brews-head">
+    <div class="scrim">
+      <p class="plate">Plate II &mdash; The Beans</p>
+      <h2 class="display rv">Roasted here.<br>Bagged for you<b class="dot">.</b></h2>
+    </div>
+    <p class="serif-body rv d1" style="max-width:34ch;margin:0">The same coffee the
+      carts pour, in a bag you take home. Roasted in small batches, ground to your
+      brewer or left whole.</p>
+  </div>
+  <p class="ph-note rv">Placeholder range &mdash; send your roast list, origins and
+    prices and these fill in.</p>
+
+  <div class="bags">
+    <article class="bag rv" style="--sw:#8B1118">
+      <div class="bag-art"><svg viewBox="0 0 200 280" aria-hidden="true"><use href="#bag"/></svg></div>
+      <div class="bag-in">
+        <span class="no">Roast 01</span>
+        <h3><span class="todo">Blend name</span></h3>
+        <p class="origin"><span class="todo">Estate / origin</span></p>
+        <div class="roast" aria-label="Roast level: placeholder">
+          <span class="rl">Roast</span>
+          <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+          <span class="rv-lbl"><span class="todo">Level</span></span>
+        </div>
+        <p class="notes"><span class="todo">Tasting notes go here</span></p>
+        <div class="bag-foot">
+          <span class="wt">250&thinsp;g &middot; whole bean or ground</span>
+          <span class="price"><span class="todo">&#8377; &mdash;&mdash;</span></span>
+        </div>
+        <a class="btn btn--sm btn--blood mag"
+           href="https://chat.whatsapp.com/FjCp2A5ceFL23B3kO7kcz3?mode=wwt"
+           target="_blank" rel="noopener">Order on WhatsApp</a>
+      </div>
+    </article>
+
+    <article class="bag rv d1" style="--sw:#B9A58A">
+      <div class="bag-art"><svg viewBox="0 0 200 280" aria-hidden="true"><use href="#bag"/></svg></div>
+      <div class="bag-in">
+        <span class="no">Roast 02</span>
+        <h3><span class="todo">Blend name</span></h3>
+        <p class="origin"><span class="todo">Estate / origin</span></p>
+        <div class="roast" aria-label="Roast level: placeholder">
+          <span class="rl">Roast</span>
+          <i class="on"></i><i class="on"></i><i></i><i></i><i></i>
+          <span class="rv-lbl"><span class="todo">Level</span></span>
+        </div>
+        <p class="notes"><span class="todo">Tasting notes go here</span></p>
+        <div class="bag-foot">
+          <span class="wt">250&thinsp;g &middot; whole bean or ground</span>
+          <span class="price"><span class="todo">&#8377; &mdash;&mdash;</span></span>
+        </div>
+        <a class="btn btn--sm btn--blood mag"
+           href="https://chat.whatsapp.com/FjCp2A5ceFL23B3kO7kcz3?mode=wwt"
+           target="_blank" rel="noopener">Order on WhatsApp</a>
+      </div>
+    </article>
+
+    <article class="bag rv d2" style="--sw:#2B7E8C">
+      <div class="bag-art"><svg viewBox="0 0 200 280" aria-hidden="true"><use href="#bag"/></svg></div>
+      <div class="bag-in">
+        <span class="no">Roast 03</span>
+        <h3><span class="todo">Blend name</span></h3>
+        <p class="origin"><span class="todo">Estate / origin</span></p>
+        <div class="roast" aria-label="Roast level: placeholder">
+          <span class="rl">Roast</span>
+          <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+          <span class="rv-lbl"><span class="todo">Level</span></span>
+        </div>
+        <p class="notes"><span class="todo">Tasting notes go here</span></p>
+        <div class="bag-foot">
+          <span class="wt">250&thinsp;g &middot; whole bean or ground</span>
+          <span class="price"><span class="todo">&#8377; &mdash;&mdash;</span></span>
+        </div>
+        <a class="btn btn--sm btn--blood mag"
+           href="https://chat.whatsapp.com/FjCp2A5ceFL23B3kO7kcz3?mode=wwt"
+           target="_blank" rel="noopener">Order on WhatsApp</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================ 04 THE BOTTLES ============================ -->
+<section class="plate-sec wrap" id="bottles">
+  <div class="story">
+    <div class="scrim">
+      <p class="plate">Plate III &mdash; The Bottles</p>
+      <h2 class="display rv">Nobody asked us<br>to bottle it<b class="dot">.</b></h2>
+    </div>
+    <div class="serif-body rv d1">
+      <!-- TODO: confirm this telling of it. Written from what the feed shows. -->
+      <p>The cart came first. Cups, a queue, and a city that kept turning up later
+        than it should have. The bottles happened because people wanted to leave with
+        one &mdash; for the drive, for the desk, for the night that was not finished.</p>
+      <p>So we bottled it cold, gave each one its own label and its own name, and
+        let them develop their own followings. <strong>Haze and Irish took the
+        winter.</strong> Nobody plans that.</p>
+    </div>
+  </div>
+
+  <div class="hero-brews">
+    <article class="hb rv" style="--sw:#2B3A55">
+      <figure class="shot" data-file="product-af.jpg">
+        <img src="assets/product-af.jpg" loading="lazy"
+          alt="A bottle of Drunken AF cold coffee, navy label with the sugar-skull mark."
+          onerror="this.closest('.shot').classList.add('missing')"></figure>
+      <div class="hb-in">
+        <span class="no">Navy label</span>
+        <h3>Drunken AF</h3>
+        <span class="pers">The loud one</span>
+        <p>Named after what people say out loud, in public, after the first mouthful.
+          Gets photographed before it gets finished.</p>
+        <div class="btn-row">
+          <a class="btn btn--sm btn--blood mag" href="https://chat.whatsapp.com/FjCp2A5ceFL23B3kO7kcz3?mode=wwt"
+             target="_blank" rel="noopener">Order on WhatsApp</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="hb rv d1" style="--sw:#D9CFC0">
+      <figure class="shot" data-file="product-haze.jpg">
+        <img src="assets/product-haze.jpg" loading="lazy"
+          alt="A bottle of Drunken Haze cold coffee, bone label with the sugar-skull mark."
+          onerror="this.closest('.shot').classList.add('missing')"></figure>
+      <div class="hb-in">
+        <span class="no">Bone label</span>
+        <h3>Drunken Haze</h3>
+        <span class="pers">The slow one</span>
+        <p>Softer, quieter, and gone before you notice it went. Took the winter
+          alongside Irish and has not given the slot back.</p>
+        <div class="btn-row">
+          <a class="btn btn--sm btn--blood mag" href="https://chat.whatsapp.com/FjCp2A5ceFL23B3kO7kcz3?mode=wwt"
+             target="_blank" rel="noopener">Order on WhatsApp</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <p class="plate" style="margin-top:clamp(2.6rem,6vh,4rem)">Also in the line</p>
+  <div class="range">
+    <article class="rg rv" style="--sw:#6B6257">
+      <span class="mark"><img src="assets/logo-skull.png" alt=""
+        onerror="this.closest('.mark').classList.add('fallback')">
+        <svg viewBox="0 0 200 240" aria-hidden="true"><use href="#skull"/></svg></span>
+      <h3>Drunken Classic</h3><span class="pers">The original</span>
+      <p>The one the cult was built on. Black label, no explanation offered.</p>
+    </article>
+    <article class="rg rv d1" style="--sw:#B9A58A">
+      <span class="mark"><img src="assets/logo-skull.png" alt=""
+        onerror="this.closest('.mark').classList.add('fallback')">
+        <svg viewBox="0 0 200 240" aria-hidden="true"><use href="#skull"/></svg></span>
+      <h3>Drunken Gold</h3><span class="pers">The rare one</span>
+      <p>Not always on the cart. When it is, it does not survive the evening.</p>
+    </article>
+    <article class="rg rv d2" style="--sw:#8B1118">
+      <span class="mark"><img src="assets/logo-skull.png" alt=""
+        onerror="this.closest('.mark').classList.add('fallback')">
+        <svg viewBox="0 0 200 240" aria-hidden="true"><use href="#skull"/></svg></span>
+      <h3>Seasonal Specials</h3><span class="pers">The visitor</span>
+      <p>Here for a season, then gone. Irish took the winter. The next is undecided.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============================ 05 REVIEWS ============================ -->
+<!-- TODO: every quote and name below is placeholder. Send real reviews. -->
+<section class="plate-sec wrap" id="said">
+  <div class="scrim" style="text-align:center">
+    <p class="plate plate--c">Plate IV &mdash; What they say</p>
+    <h2 class="display rv">Word travels<br>in whispers<b class="dot">.</b></h2>
+    <p class="ph-note rv d1">Placeholder quotes &mdash; send your real reviews and
+      these swap straight in.</p>
+  </div>
+  <div class="says">
+    <figure class="say rv">
+      <blockquote>Came for the bottle, stayed because nobody rushed me out.
+        The Haze is the one.</blockquote>
+      <figcaption><b>Placeholder name</b><span>Instagram</span></figcaption>
+    </figure>
+    <figure class="say rv d1">
+      <blockquote>I have no idea how a cart in Prayagraj is making coffee this
+        good. Genuinely did not expect it.</blockquote>
+      <figcaption><b>Placeholder name</b><span>Google review</span></figcaption>
+    </figure>
+    <figure class="say rv d2">
+      <blockquote>The AF label alone made me buy it. Then I bought four more
+        for everyone at home.</blockquote>
+      <figcaption><b>Placeholder name</b><span>Instagram</span></figcaption>
+    </figure>
+    <figure class="say rv d3">
+      <blockquote>Found them by accident at Cult 002. Have been back every
+        week since. That is the whole review.</blockquote>
+      <figcaption><b>Placeholder name</b><span>WhatsApp community</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================ 06 THE CULT ============================ -->
+<section class="cult" id="cult">
+  <div class="cult-bg" aria-hidden="true"></div>
+  <div class="cult-veil" aria-hidden="true"></div>
+  <div class="cult-core scrim">
+    <p class="plate plate--c">Plate V &mdash; The Cult</p>
+    <h2 class="display">
+      <span class="ln"><span>It&rsquo;s more than coffee.</span></span>
+      <span class="ln"><span>It&rsquo;s a culture<b class="dot">.</b></span></span>
+    </h2>
+    <div class="serif-body rv d2">
+      <p>Some discover us by accident.<br>Some come looking.<br>Some never leave.</p>
+      <p style="margin-top:1.1rem">Welcome to the other side of ordinary.</p>
+    </div>
+    <div class="btn-row rv d3" style="justify-content:center">
+      <a class="btn btn--blood mag" href="https://chat.whatsapp.com/FjCp2A5ceFL23B3kO7kcz3?mode=wwt"
+         target="_blank" rel="noopener">Become part of the cult</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 07 BEHIND THE BREW ============================ -->
+<section class="plate-sec wrap" id="behind">
+  <div class="scrim">
+    <p class="plate">Plate VI &mdash; Behind the Brew</p>
+    <h2 class="display rv">The art behind<br>the addiction<b class="dot">.</b></h2>
+    <p class="serif-body rv d1" style="max-width:40ch;margin-top:1.2rem">The posters are
+      the myth. This is the part that actually happens, every evening.</p>
+  </div>
+  <p class="roll rv d2"><b>Roll 01</b><span>Prayagraj</span><span>2025</span>
+    <span>Colour left alone</span></p>
+
+  <div class="strip rv d2">
+    <div class="frames">
+      <figure class="frame">
+        <span class="num">06A</span>
+        <div class="shot" data-file="welcome-cult.jpg">
+          <img src="assets/welcome-cult.jpg" loading="lazy"
+            alt="A painted canvas at the cart reading Welcome To The Cult, a skeleton draped in orange and teal."
+            onerror="this.closest('.shot').classList.add('missing')"></div>
+        <figcaption class="cap">Welcome to the cult &mdash; at the cart</figcaption>
+      </figure>
+      <figure class="frame">
+        <span class="num">07</span>
+        <div class="shot" data-file="product-af-haze.jpg">
+          <img src="assets/product-af-haze.jpg" loading="lazy"
+            alt="Two hands holding bottles of Drunken AF and Drunken Haze by the river."
+            onerror="this.closest('.shot').classList.add('missing')"></div>
+        <figcaption class="cap">AF and Haze, in the wild</figcaption>
+      </figure>
+      <figure class="frame">
+        <span class="num">08A</span>
+        <div class="shot" data-file="cups.jpg">
+          <img src="assets/cups.jpg" loading="lazy"
+            alt="A stack of black Drunken Bean cups printed with the sugar-skull mark."
+            onerror="this.closest('.shot').classList.add('missing')"></div>
+        <figcaption class="cap">The cult cups arrive &mdash; winter 2025</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 08 FIND US ============================ -->
+<section class="plate-sec wrap" id="find">
+  <div class="scrim">
+    <p class="plate">Plate VII &mdash; The Experience</p>
+    <h2 class="display rv">Find your way<br>to the cult<b class="dot">.</b></h2>
+    <p class="serif-body rv d1" style="max-width:38ch;margin-top:1.2rem">We are not only
+      a digital brand. We are two carts in Prayagraj and the people who find them.</p>
+  </div>
+  <div class="carts">
+    <article class="cart rv">
+      <div class="cart-mark">
+        <span class="mark"><img src="assets/logo-skull.png" alt=""
+          onerror="this.closest('.mark').classList.add('fallback')">
+          <svg viewBox="0 0 200 240" aria-hidden="true"><use href="#skull"/></svg></span>
+      </div>
+      <div class="cart-in">
+        <span class="no">Cult 001</span>
+        <h3>Cult HQ</h3>
+        <p class="char">The original cart. Where the beans, the brews and the whole idea
+          were argued into existence.</p>
+        <dl>
+          <dt>Address</dt><dd><span class="todo">To be added</span></dd>
+          <dt>Hours</dt><dd><span class="todo">To be added</span></dd>
+          <dt>City</dt><dd>Prayagraj, Uttar Pradesh</dd>
+        </dl>
+        <a class="btn btn--sm mag"
+           href="https://www.google.com/maps/search/?api=1&amp;query=25.4358,81.8463"
+           target="_blank" rel="noopener">Open in maps</a>
+      </div>
+    </article>
+    <article class="cart rv d1">
+      <figure class="shot zoom" data-file="cart-night.jpg">
+        <img src="assets/cart-night.jpg" loading="lazy"
+          alt="Cult 002 at night, lit red, Coffee That Lingers painted on the side."
+          onerror="this.closest('.shot').classList.add('missing')"></figure>
+      <div class="cart-in">
+        <span class="no">Cult 002</span>
+        <h3>Cult 2.0</h3>
+        <p class="char">The second cart. Red light, hand-painted, and considerably louder
+          about it. Prayagraj hasn&rsquo;t seen what&rsquo;s coming.</p>
+        <dl>
+          <dt>Address</dt><dd><span class="todo">To be added</span></dd>
+          <dt>Hours</dt><dd><span class="todo">To be added</span></dd>
+          <dt>City</dt><dd>Prayagraj, Uttar Pradesh</dd>
+        </dl>
+        <a class="btn btn--sm mag"
+           href="https://www.google.com/maps/search/?api=1&amp;query=25.4358,81.8463"
+           target="_blank" rel="noopener">Open in maps</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================ 09 ARCHIVE ============================ -->
+<section class="arch-sec" id="archive">
+  <div class="arch-head scrim">
+    <p class="plate">Plate VIII &mdash; The Visual Archive</p>
+    <h2 class="display rv">Everything we<br>have put out<b class="dot">.</b></h2>
+  </div>
+
+  <div class="rail" id="rail">
+    <div class="rail-inner" id="railInner">
+      <figure class="card wide"><div class="shot zoom" data-file="hero-prayagraj.jpg">
+        <img src="assets/hero-prayagraj.jpg" loading="lazy"
+          alt="Wide poster: a hooded figure with a cup, overlooking Prayagraj at night."
+          onerror="this.closest('.shot').classList.add('missing')"></div>
+        <figcaption class="cap"><span>The city, from the far bank</span><b>Dec 2025</b></figcaption></figure>
+
+      <figure class="card tall"><div class="shot zoom" data-file="poster-chained.jpg">
+        <img src="assets/poster-chained.jpg" loading="lazy"
+          alt="Poster: a chained reaper holding a skull-marked cup above the Prayagraj ghats."
+          onerror="this.closest('.shot').classList.add('missing')"></div>
+        <figcaption class="cap"><span>The chained reaper</span><b>Dec 2025</b></figcaption></figure>
+
+      <figure class="card tall"><div class="shot zoom" data-file="poster-next-chapter.jpg">
+        <img src="assets/poster-next-chapter.jpg" loading="lazy"
+          alt="Poster: The Next Chapter Begins Soon, beans brews carts cult."
+          onerror="this.closest('.shot').classList.add('missing')"></div>
+        <figcaption class="cap"><span>The next chapter</span><b>Chapter 02</b></figcaption></figure>
+
+      <figure class="card tall"><div class="shot zoom" data-file="poster-red-moon.jpg">
+        <img src="assets/poster-red-moon.jpg" loading="lazy"
+          alt="Vintage poster: sugar skull hooded beside a branded cup under a red moon."
+          onerror="this.closest('.shot').classList.add('missing')"></div>
+        <figcaption class="cap"><span>Red moon</span><b>Est. 2025</b></figcaption></figure>
+
+      <figure class="card tall"><div class="shot zoom" data-file="poster-warroom.jpg">
+        <img src="assets/poster-warroom.jpg" loading="lazy"
+          alt="Poster: a hooded skull figure over maps of Prayagraj."
+          onerror="this.closest('.shot').classList.add('missing')"></div>
+        <figcaption class="cap"><span>The signals are getting stronger</span><b>Plotting</b></figcaption></figure>
+
+      <figure class="card"><div class="shot zoom" data-file="cart-night.jpg">
+        <img src="assets/cart-night.jpg" loading="lazy" alt="The second cart at night, lit red."
+          onerror="this.closest('.shot').classList.add('missing')"></div>
+        <figcaption class="cap"><span>Coffee that lingers</span><b>Cult 002</b></figcaption></figure>
+    </div>
+  </div>
+  <p class="rail-hint"><i></i> Drag sideways &mdash; it keeps going</p>
+</section>
+
+<!-- ============================ 10 FINAL ============================ -->
+<section class="final" id="final">
+  <div class="final-core">
+    <span class="seal"><img src="assets/logo-skull.png" alt=""
+      onerror="this.closest('.seal').classList.add('fallback')">
+      <svg viewBox="0 0 200 240" aria-hidden="true"><use href="#skull"/></svg></span>
+    <h2 class="display ab" data-t="Ordinary was never an option.">
+      <span class="ln"><span>Ordinary was never</span></span>
+      <span class="ln"><span>an option<b class="dot">.</b></span></span>
+    </h2>
+    <p class="ccc rv d2">Coffee &middot; Cult &middot; Culture</p>
+    <div class="btn-row rv d3" style="justify-content:center">
+      <a class="btn btn--blood mag" href="https://chat.whatsapp.com/FjCp2A5ceFL23B3kO7kcz3?mode=wwt"
+         target="_blank" rel="noopener">Enter the cult</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="wordmark">The Drunken Bean</div>
+      <p>Est. 2025 &middot; Prayagraj</p>
+    </div>
+    <div class="foot-col"><h4>Shop</h4><ul>
+      <li><a href="#bags">Coffee beans</a></li>
+      <li><a href="#bottles">Bottled cold brew</a></li>
+      <li><a href="#bottles">The full line</a></li>
+    </ul></div>
+    <div class="foot-col"><h4>Follow</h4><ul>
+      <li><a href="https://www.instagram.com/the.drunken.bean/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://chat.whatsapp.com/FjCp2A5ceFL23B3kO7kcz3?mode=wwt" target="_blank" rel="noopener">WhatsApp</a></li>
+    </ul></div>
+    <!-- TODO: phone and email. Nothing is published anywhere, so nothing
+         is guessed here. -->
+    <div class="foot-col"><h4>Contact</h4><ul>
+      <li><span class="todo">Phone &mdash; to be added</span></li>
+      <li><span class="todo">Email &mdash; to be added</span></li>
+      <li><a href="#find">Locations</a></li>
+    </ul></div>
+  </div>
+  <div class="foot-bot">
+    <span>&copy; 2025&ndash;2026 The Drunken Bean</span>
+    <span>25.4358&deg; N &nbsp; 81.8463&deg; E</span>
+    <span>Not for everyone</span>
+  </div>
+</footer>

@@ -1,0 +1,13 @@
+# Raw drops. Cropped results live in assets/ and are committed.
+media/
+
+# Build output: index.html is committed, the inlined preview is not.
+index.inlined.html
+
+# Earlier hero experiments
+archive/
+
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

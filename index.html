@@ -1547,8 +1547,13 @@ window.TDB = window.TDB || {};
 
   var R_TOP = 0.90, R_BASE = 0.56, H = 2.30, Y_RIM = H / 2, Y_BASE = -H / 2;
 
+  /* FrontSide, not DoubleSide. The cup is sealed -- lid on top, disc at the
+     bottom -- so its interior is never legitimately in view. With DoubleSide
+     the far wall's inside face is drawn too, and the moment opacity drops
+     below 1 (which is most of the page, as the cup recedes) the near and far
+     walls blend together and the cup reads as glass. */
   var bodyMat = new THREE.MeshStandardMaterial({
-    map: buildLabel(), roughness: 0.68, metalness: 0.04, side: THREE.DoubleSide
+    map: buildLabel(), roughness: 0.68, metalness: 0.04, side: THREE.FrontSide
   });
   var body = new THREE.Mesh(
     new THREE.CylinderGeometry(R_TOP, R_BASE, H, 128, 1, true), bodyMat

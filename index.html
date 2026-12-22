@@ -683,8 +683,18 @@ body.menu-open .sheet{opacity:1;visibility:visible}
 /* ================================================================
    09 — THE FINAL MESSAGE
    ================================================================ */
-.final{min-height:118svh;display:grid;place-items:center;text-align:center;
-  padding:clamp(5rem,14vh,9rem) var(--pad)}
+/* 100svh, not more: the content is centred, so a taller section leaves it
+   stranded above the fold once the reader reaches the footer, with a
+   dead gap underneath. */
+.final{min-height:100svh;display:grid;place-items:center;text-align:center;
+  padding:clamp(4rem,11vh,7rem) var(--pad) clamp(3rem,8vh,5rem)}
+/* On a phone the footer takes most of the last screen, so centred content
+   ends up stranded above the fold with a dead gap under it. Anchor it to
+   the bottom there. Wide screens keep it centred, where the footer is
+   short and centring reads better against the cup. */
+@media(max-width:900px){
+  .final{place-items:end center;padding-bottom:clamp(3.5rem,9vh,6rem)}
+}
 .final-core{position:relative;z-index:3;display:grid;justify-items:center;gap:1.4rem;
   max-width:52rem}
 /* the cup carries its own wordmark, which lands straight behind this

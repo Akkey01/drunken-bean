@@ -90,8 +90,14 @@ window.TDB = window.TDB || {};
     var g = c.getContext("2d");
     g.fillStyle = "#0A0A0A"; g.fillRect(0, 0, c.width, c.height);
 
-    /* two repeats so the mark is visible from more angles */
-    [512, 1536].forEach(function (cx) {
+    /* The lettering is printed ONCE, at the middle of the texture, so it can
+       never meet itself: two copies left only 4px between them and the wrap
+       point read as "...en BeanThe Dru...". The mark alone goes on the
+       opposite face, which cannot collide with type, so the cup still has
+       something to show from behind. */
+    drawSkull(g, 0, 520, 1.9);
+    drawSkull(g, 2048, 520, 1.9);
+    [1024].forEach(function (cx) {
       drawSkull(g, cx, 400, 1.55);
 
       g.textAlign = "center";
@@ -293,7 +299,11 @@ window.TDB = window.TDB || {};
   ----------------------------------------------------------------*/
   var prog = 0, progT = 0;
   var mx = 0, my = 0, cmx = 0, cmy = 0;
-  var spin = 0;
+  /* The lettering sits at u=0.5, which is the back of the cylinder at
+     rotation 0, so the anchor is a half turn. Two full turns across the
+     page then puts the front of the cup toward the reader at the top, the
+     middle and the bottom. */
+  var FRONT = Math.PI, TURNS = 2, TAU = Math.PI * 2;
 
   function readScroll() {
     var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
@@ -360,8 +370,7 @@ window.TDB = window.TDB || {};
     requestAnimationFrame(tick);
     if (!visible) return;
 
-    var dt = Math.min(clock.getDelta(), 0.05);
-    var t = clock.elapsedTime;
+    var t = clock.getElapsedTime();
 
     prog += (progT - prog) * (reduce ? 1 : 0.075);   /* this is the smooth scroll */
     cmx += (mx - cmx) * 0.05;
@@ -370,10 +379,17 @@ window.TDB = window.TDB || {};
     var k = sample(KEYS, prog);
     var m = sample(MOON, prog);
 
-    if (!reduce) spin += dt * 0.26;
 
     cup.position.set(k.x * spread + cmx * 0.5, k.y - cmy * 0.25, k.z);
-    cup.rotation.set(k.rx + cmy * 0.12, spin + cmx * 0.7, k.rz);
+    /* Driven by scroll rather than a clock: a time-based spin took ~24s
+       per turn, so a reader scrolling through in ten seconds saw half a
+       revolution and could miss the logo entirely. The small sine is an
+       idle breath so the cup is not frozen when the page is still; it does
+       not accumulate, so the anchor holds. */
+    var idle = reduce ? 0 : Math.sin(t * 0.28) * 0.07;
+    cup.rotation.set(k.rx + cmy * 0.12,
+                     FRONT + prog * TURNS * TAU + cmx * 0.35 + idle,
+                     k.rz);
     cup.scale.setScalar(k.s * phoneScale);
 
     var dim = phoneDim(prog);
